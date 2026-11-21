@@ -4,8 +4,9 @@ import NavegacionDrawerComponent from './Componentes/NavegacionDrawerComponent';
 
 export default function App() {
   return (
-        
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <StatusBar style="auto" />
       <NavegacionDrawerComponent />
-    
+    </GestureHandlerRootView>
   );
 }
