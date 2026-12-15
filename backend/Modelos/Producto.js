@@ -13,9 +13,14 @@ const Producto = sequelize.define('Producto', {
     descripcion: {
         type: DataTypes.STRING
     },
+    precio: {
+        type: DataTypes.DOUBLE,
+        allowNull: false,
+        defaultValue: 0
+    },
     estado: {
         type: DataTypes.ENUM('Disponible', 'No disponible'),
-        defaultValue: 'Activo'
+        defaultValue: 'Disponible'
     },
     categoria: {
         type: DataTypes.STRING

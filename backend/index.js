@@ -1,5 +1,6 @@
 const express = require('express')
 const Producto = require('./Modelos/Producto')
+const sequelize = require('./db/connection')
 
 const app = express()
 
@@ -22,6 +23,20 @@ app.get('/producto', async (req, resp) => {
     }
 })
 
+app.get('/producto/:id', async (req, resp) => {
+    try {
+        const producto = await Producto.findByPk(req.params.id)
+
+        if (producto) {
+            resp.status(200).json(producto)
+        }
+        else {
+            resp.status(404).json({ mensaje: 'Producto no encontrado' })
+        }
+    } catch (error) {
+        resp.status(500).json({ mensaje: 'Error al consultar el producto', error })
+    }
+})
 
 app.post('/producto', async (req, resp) => {
     try {
@@ -73,6 +88,12 @@ app.delete('/producto/:id', async (req, resp) => {
     }
 })
 
-app.listen(5000, () => {
-    console.log('Aplicacion ejecutando')
-})
+sequelize.sync()
+    .then(() => {
+        app.listen(5000, () => {
+            console.log('Aplicacion ejecutando')
+        })
+    })
+    .catch(error => {
+        console.error('Error al sincronizar la base de datos:', error)
+    })
