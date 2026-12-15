@@ -1,28 +1,19 @@
 const express = require('express')
-const Alumno = require('./Modelos/Alumno')
-const Asignatura = require('./Modelos/Asignatura')
+const Producto = require('./Modelos/Producto')
 
 const app = express()
 
 app.use(express.json())
-
-// punto de entrada
-// metodo (get, post, put, delete)
-// request , response
-// codidos respuesta 200,400,500
-
-app.get('/alumno', async (req, resp) => {
+app.get('/producto', async (req, resp) => {
     try {
 
-        //select *from alumnos
+        const producto = await Producto.findAll();
 
-        const alumno = await Alumno.findAll();
-
-        if (alumno.length > 0) {
-            resp.status(200).json(alumno)
+        if (producto.length > 0) {
+            resp.status(200).json(producto)
         }
         else {
-            resp.status(402).json({ 'mensaje': 'Sin alumnos para mostrat' })
+            resp.status(402).json({ 'mensaje': 'Sin productos para mostrar' })
         }
 
 
@@ -32,35 +23,30 @@ app.get('/alumno', async (req, resp) => {
 })
 
 
-app.post('/alumno', async (req, resp) => {
+app.post('/producto', async (req, resp) => {
     try {
 
-        //insert into alumnos values(?,?)
-
-        const alumno = await Alumno.create(req.body)
-        resp.status(200).json(alumno)
+        const producto = await Producto.create(req.body)
+        resp.status(200).json(producto)
 
     } catch (error) {
         resp.status(500).json(error)
     }
 })
 
-app.put('/alumno/:id', async (req, resp) => {
+app.put('/producto/:id', async (req, resp) => {
 
     try {
 
-
-        //update alumbo set columna=? where=?
-
-        const [updated] = await Alumno.update(req.body, {
+        const [updated] = await Producto.update(req.body, {
             where: { id: req.params.id }
         })
 
         if (updated) {
-            resp.status(200).json({ mensaje: 'Alumno actualziado' })
+            resp.status(200).json({ mensaje: 'Producto actualziado' })
         }
         else {
-            resp.status(400).json({ mensaje: 'Alumno no se actualizo' })
+            resp.status(400).json({ mensaje: 'Producto no se actualizo' })
         }
 
     } catch (error) {
@@ -69,90 +55,17 @@ app.put('/alumno/:id', async (req, resp) => {
 })
 
 
-app.delete('/alumno/:id', async (req, resp) => {
+app.delete('/producto/:id', async (req, resp) => {
     try {
-
-        //delete from alumnos where
-
-        const deleted = await Alumno.destroy({
+        const deleted = await Producto.destroy({
             where: { id: req.params.id }
         })
 
         if (deleted) {
-            resp.status(200).json({ mensaje: 'Alumno eliminado' })
+            resp.status(200).json({ mensaje: 'Producto eliminado' })
         }
         else {
-            resp.status(400).json({ mensaje: 'Alumno no se elimno' })
-        }
-
-    } catch (error) {
-        resp.status(500).json(error)
-    }
-})
-
-app.get('/asignatura', async (req, resp) => {
-    try {
-
-        const asignatura = await Asignatura.findAll();
-
-        if (asignatura.length > 0) {
-            resp.status(200).json(asignatura)
-        }
-        else {
-            resp.status(402).json({ 'mensaje': 'Sin asignaturas para mostrar' })
-        }
-
-
-    } catch (error) {
-        resp.status(500).json(error)
-    }
-})
-
-
-app.post('/asignatura', async (req, resp) => {
-    try {
-
-        const asignatura = await Asignatura.create(req.body)
-        resp.status(200).json(asignatura)
-
-    } catch (error) {
-        resp.status(500).json(error)
-    }
-})
-
-app.put('/asignatura/:id', async (req, resp) => {
-
-    try {
-
-        const [updated] = await Asignatura.update(req.body, {
-            where: { idAsignatura: req.params.id }
-        })
-
-        if (updated) {
-            resp.status(200).json({ mensaje: 'Asignatura actualziada' })
-        }
-        else {
-            resp.status(400).json({ mensaje: 'La asignatura no se actualizo' })
-        }
-
-    } catch (error) {
-        resp.status(500).json(error)
-    }
-})
-
-
-app.delete('/asignatura/:id', async (req, resp) => {
-    try {
-
-        const deleted = await Asignatura.destroy({
-            where: { idAsignatura: req.params.id }
-        })
-
-        if (deleted) {
-            resp.status(200).json({ mensaje: 'Asignatura eliminada' })
-        }
-        else {
-            resp.status(400).json({ mensaje: 'La asignatura no se elimno' })
+            resp.status(400).json({ mensaje: 'Producto no se elimno' })
         }
 
     } catch (error) {
