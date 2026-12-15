@@ -2,7 +2,7 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { NavigationContainer } from '@react-navigation/native'
-import Formulario from './Formulario';
+import ProductoComponent from './ProductoComponent'
 
 export default function NavegacionComponent() {
     const tab = createBottomTabNavigator();
@@ -10,7 +10,7 @@ export default function NavegacionComponent() {
   return (
     <NavigationContainer>
         <tab.Navigator>
-            <tab.Screen name='Home' component={Formulario}></tab.Screen>
+            <tab.Screen name='Home' component={ProductoComponent}></tab.Screen>
         </tab.Navigator>
     </NavigationContainer>
   )
