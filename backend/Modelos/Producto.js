@@ -1,7 +1,7 @@
 const { DataTypes } = require('sequelize')
 const sequelize = require('../db/connection')
 
-const Alumno = sequelize.define('Alumno', {
+const Producto = sequelize.define('Producto', {
     id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
@@ -10,21 +10,22 @@ const Alumno = sequelize.define('Alumno', {
     nombre: {
         type: DataTypes.STRING
     },
-    apellido: {
+    descripcion: {
         type: DataTypes.STRING
     },
-    Carrera: {
+    estado: {
+        type: DataTypes.ENUM('Disponible', 'No disponible'),
+        defaultValue: 'Activo'
+    },
+    categoria: {
         type: DataTypes.STRING
     },
-    registro: {
+    url_fotografia: {
         type: DataTypes.STRING
     },
-    fotoPlataforma: {
-        type: DataTypes.STRING
-    }
 }, {
-    tableName: 'Alumno',
+    tableName: 'Producto',
     timestamps: false
 })
 
-module.exports = Alumno
+module.exports = Producto

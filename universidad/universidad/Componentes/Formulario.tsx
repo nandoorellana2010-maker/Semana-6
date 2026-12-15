@@ -48,6 +48,7 @@ export default function Formulario() {
 
         }
         catch(error){
+            console.error('Error al guardar alumno:', error)
             Alert.alert('Error al guardar alumno')
         }
     }
